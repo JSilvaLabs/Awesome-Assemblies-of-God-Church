@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AG Textbook &amp; Logos Resource Guide</title>
+  
+  <style>
+    :root, html[data-theme="light"] {
+      --bg: #f8fafc; --surface: #ffffff; --panel: #f1f5f9; --border: #e2e8f0;
+      --text: #0f172a; --muted: #475569; --accent: #2563eb; --gold: #b45309;
+    }
+    html[data-theme="dark"] {
+      --bg: #0b1120; --surface: #0f172a; --panel: #1e293b; --border: #334155;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --gold: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.58; }
+    .ref-wrap { max-width: 1220px; margin: 0 auto; padding: 20px 18px 64px; }
+    .ref-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+    .ref-nav-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .ref-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 9px; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    .ref-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .ref-btn-primary { background: #2563eb; border-color: #2563eb; color: #fff !important; }
+    .ref-hero { background: linear-gradient(135deg, #0b1324, #16325b 60%, #1e3a8a); color: #f8fafc; border-radius: 16px; padding: 26px 24px; margin-bottom: 22px; }
+    .ref-badge { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: rgba(56,189,248,0.18); color: #7dd3fc; margin-bottom: 10px; }
+    .ref-hero h1 { margin: 0 0 8px; font-size: clamp(1.4rem, 2.8vw, 2.05rem); line-height: 1.2; color: #ffffff; }
+    .ref-hero p { margin: 0; color: #cbd5e1; max-width: 860px; font-size: 14.5px; }
+    .ref-controls { position: sticky; top: 8px; z-index: 25; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; box-shadow: 0 10px 24px rgba(0,0,0,0.16); }
+    .ref-search { flex: 1 1 260px; padding: 10px 13px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; }
+    .ref-count { font-size: 12.5px; font-weight: 700; color: var(--muted); padding: 6px 10px; background: var(--panel); border-radius: 8px; }
+    .ref-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; }
+    .ref-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .ref-chip { display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 6px; background: var(--panel); color: var(--gold); margin-bottom: 6px; }
+    .ref-card h2 { margin: 0 0 6px; font-size: 1.15rem; }
+    .ref-verses { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+    .ref-workflow { font-size: 13px; color: var(--muted); background: var(--panel); border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 6px; margin: 10px 0 12px; }
+    .ref-res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 10px; }
+    .ref-res-item { border: 1px solid var(--border); background: var(--bg); border-radius: 10px; padding: 11px 13px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .ref-res-id { font-family: ui-monospace, monospace; font-size: 11px; color: var(--gold); font-weight: 700; }
+    .ref-res-cite { font-size: 12.8px; color: var(--text); }
+    .ref-res-links { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .ref-mini-btn { font-size: 11.5px; font-weight: 700; padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); color: var(--text); text-decoration: none; cursor: pointer; }
+    .ref-mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .ref-mini-btn-web { background: #1d4ed8; border-color: #1d4ed8; color: #fff !important; }
+    
+  </style>
+</head>
+<body>
+  <div class="ref-wrap">
+    <nav class="ref-nav">
+      <strong style="font-size:1.05rem;">AG Textbook &amp; Logos Resource Guide</strong>
+      <div class="ref-nav-actions">
+        <a class="ref-btn ref-btn-primary" href="./index.html">← Awesome AG Explorer</a><a class="ref-btn " href="./uplcii-references.html">UPLCII Ch. 23 Refs</a><a class="ref-btn " href="https://github.com/JSilvaLabs/Awesome-Assemblies-of-God-Church" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        <button id="themeBtn" type="button" class="ref-btn">🌙 / ☀️</button>
+      </div>
+    </nav>
+
+    <section class="ref-hero">
+      <span class="ref-badge">ASSEMBLIES OF GOD • LOGOS BIBLE SOFTWARE V55 COMPANION</span>
+      <h1>My Deep Dive into the Assemblies of God — References &amp; Resources</h1>
+      <p>Mapped across all 16 Fundamental Truths, General Presbytery Position Papers, Global University Berean School of the Bible, Logion Press, and Gospel Publishing House.</p>
+    </section>
+
+    <div class="ref-controls">
+      <input id="q" class="ref-search" type="search" placeholder="Filter by chapter, doctrine, author, title, or ResourceID (e.g., Horton, Foot, Spirit, Global University)..." />
+      <span id="cnt" class="ref-count">Loading...</span>
+    </div>
+
+    <main id="stage"></main>
+  </div>
+  <script>
+    const DATA = {"res":{"LLS:AGR16DCTRNSUPTD":["Bicket, Zenas. Assemblies of God: Our 16 Doctrines: What We Believe. Gospel Publishing House, 2017.","logosres:agr16dctrnsuptd"],"LLS:BBLDOCTPENT":["Menzies, William W.; Horton, Stanley M.. Bible Doctrines: A Pentecostal Perspective. Logion Press, 1993.","logosres:bbldoctpent"],"LLS:BSBINTPENT":["Bicket, Zenas. Introduction to Pentecostal Doctrine. Global University, 2010.","logosres:bsbintpent"],"LLS:AGPOSITIONPAPERS":["The General Council of the Assemblies of God. Assemblies of God: Position Papers. The General Council of the Assemblies of God, 1972–2017.","logosres:agpositionpapers"],"LLS:BSBINTHERM":["Gibbs, Carl; Mcghee, Quentin; Teague, Willard. Introduction to Hermeneutics: How to Interpret the Bible. Global University, 2006.","logosres:bsbintherm"],"LLS:SYSTHEOHORTON":["Horton, Stanley M.. Systematic Theology: Revised Edition. Logion Press, 2007.","logosres:systheohorton"],"LLS:BSBINTROTHEO":["Ford, Johnny. Introduction to Theology: A Pentecostal Perspective. Global University, 2011.","logosres:bsbintrotheo"],"LLS:WHATISTHETRINITY":["Sproul, R. C.. What Is the Trinity?. The Crucial Questions Series. Reformation Trust, 2011.","logosres:whatisthetrinity"],"LLS:BSBCHRISTSYNGOSP":["McClaflin, Mike. Christ in the Synoptic Gospels: An Independent-Study Textbook. Global University, 2011.","logosres:bsbchristsyngosp"],"LLS:BSBROMNS":["Lasley, William F.; Dresselhaus, Richard. Romans: Justification by Faith. Global University, 2010.","logosres:bsbromns"],"LLS:BIB318":["Cotton, Roger D.. Pentateuch. Global University, 2007.","logosres:bib318"],"LLS:BBLDCTRNSRVSDTN":["Nelson, P. C.. Bible Doctrines: Discover Profound Truths for Everyday Living. Gospel Publishing House, 2009.","logosres:bbldctrnsrvsdtn"],"LLS:AGOURMESSAGE":["Assemblies of God. Assemblies of God: Our Message: At the Heart of It All. Gospel Publishing House, 2017.","logosres:agourmessage"],"LLS:BSBEVANG":["Hurst, Randy. The Local Church in Evangelism: An independent-study textbook. Global University, 2010.","logosres:bsbevang"],"LLS:LOGION67CO":["Horton, Stanley M.. I & II Corinthians: A Logion Press Commentary. Logion Press Commentary Series. Logion Press, 1999.","logosres:logion67co"],"LLS:WHTSLRDSSPPR":["Sproul, R. C.. What Is the Lord’s Supper?. The Crucial Questions Series. Reformation Trust, 2013.","logosres:whtslrdssppr"],"LLS:AGRDSTNDCTRNUPTD":["Dresselhaus, Richard. Assemblies of God: Our Distinctive Doctrine: The Baptism in the Holy Spirit. Gospel Publishing House, 2017.","logosres:agrdstndctrnuptd"],"LLS:GPHHSPENT":["Palma, Anthony D.. The Holy Spirit: A Pentecostal Perspective. Logion Press; Gospel Publishing House, 2001.","logosres:gphhspent"],"LLS:BBLSAYSHSREV":["Horton, Stanley M.. What the Bible Says about the Holy Spirit. Gospel Publishing House, 2005.","logosres:bblsayshsrev"],"LLS:LIVINGSPIRIT":["Wood, George O.; Hurst, Randy. Living in the Spirit: Drawing Us to God Sending Us to the World. Gospel Publishing House, 2009.","logosres:livingspirit"],"LLS:BSBACTS":["Wood, George O.. Acts: The Holy Spirit at Work in Believers. Global University, 2010.","logosres:bsbacts"],"LLS:LOGION65AC":["Horton, Stanley M.. Acts: A Logion Press Commentary. Logion Press Commentary Series. Logion Press, 2001.","logosres:logion65ac"],"LLS:PENTECOSTMYSOUL":["Blumhofer, Edith. “Pentecost in My Soul”: Explorations in the Meaning of Pentecostal Experience in the Assemblies of God. Gospel Publishing House, 1989.","logosres:pentecostmysoul"],"LLS:BSBPRSNEPST":["Bartel, LeRoy. Prison Epistles: Colossians, Philemon, Ephesians, and Philippians (Second Edition). Global University, 2010.","logosres:bsbprsnepst"],"LLS:HLNSSPNTCSTLTRD":["Synan, Vinson. The Holiness-Pentecostal Tradition: Charismatic Movements in the Twentieth Century. Eerdmans, 1997.","logosres:hlnsspntcstltrd"],"LLS:BSBAGHMG":["McGee, Gary B.; Newberry, Annette; Hedlun, Randy. Assemblies of God History, Missions, and Governance. Global University, 2010.","logosres:bsbaghmg"],"LLS:BSBINTROAGMS":["Iwasko, Ronald A.; Teague, Willard. Introduction to Assemblies of God Missions. Global University, 2007.","logosres:bsbintroagms"],"LLS:PNTCSTLPSTR":["Trask, Thomas E.; Goodall, Wayde I.; Bicket, Zenas. The Pentecostal Pastor: A Mandate for the 21st Century. Gospel Publishing House, 1997.","logosres:pntcstlpstr"],"LLS:MIN381":["Exley, Richard. Pastoral Ministry. Global University, 2007.","logosres:min381"],"LLS:MINETHICS":["Pierce, T. Burton. Ministerial Ethics: A Guide for Spirit-Filled Leaders. Logion Press, 2011.","logosres:minethics"],"LLS:BSBEFFLEAD":["McManus, Ron. Effective Leadership. Global University, 2010.","logosres:bsbefflead"],"LLS:BSBBEGMININT":["Clarensau, Michael. Beginning Ministerial Internship. Global University, 2010.","logosres:bsbbegminint"],"LLS:DVNHLNGHLNSSPNT":["Robinson, James M.. Divine Healing: The Holiness-Pentecostal Transition Years, 1890–1906: Theological Transposition in the Transatlantic World. Pickwick Publications, 2013.","logosres:dvnhlnghlnsspnt"],"LLS:OURDESTINY":["Horton, Stanley M.. Our Destiny: Biblical Teachings on the Last Things. Logion Press, 1996.","logosres:ourdestiny"],"LLS:BSBESCHTGY":["Bicket, Zenas. Eschatology: A Study of Things to Come. Global University, 2006.","logosres:bsbeschtgy"],"LLS:CH61":["Christian History Institute. Christian History Magazine—Issue 61: A History of the Second Coming. Christian History Magazine. Christianity Today, 1999.","logosres:ch61"],"LLS:GPHULTVICT":["Horton, Stanley M.. The Ultimate Victory: An Exposition of the Book of Revelation. Logion Press, 1991.","logosres:gphultvict"],"LLS:BASISPREMILFTH":["Ryrie, Charles Caldwell. The Basis of Premillennial Faith. ECS Ministries, 2005.","logosres:basispremilfth"],"LLS:AWP-ETRNLPUN":["Pink, Arthur W.. Eternal Punishment. Faithlife, 2005.","logosres:awp-etrnlpun"],"LLS:TTMAR04":["Ligonier Ministries. Tabletalk Magazine, March 2004: The New Heavens and the New Earth. Tabletalk Magazine. Ligonier Ministries, 2004.","logosres:ttmar04"],"LLS:SSMBLSGDPPLRHST":["Blumhofer, Edith. The Assemblies of God: A Popular History. Gospel Publishing House; Radiant Books, 1985.","logosres:ssmblsgdpplrhst"],"LLS:MIN327":["Kilpatrick, Joseph; Hedlun, Randy. Church Administration, Finance, and Law. Global University, 2006.","logosres:min327"],"LLS:BSBCONFLCT":["Goodall, Wayde I.. Conflict Management for Church Leaders. Global University, 2006.","logosres:bsbconflct"],"LLS:MIN325":["Crosby, David; Oss, Doug; Cathcart, Rochelle. Preaching in the Contemporary World. Global University, 2006.","logosres:min325"],"LLS:BSBINTROHOM":["Hall, Ian R.. Introduction to Homiletics. Global University, 2010.","logosres:bsbintrohom"],"LLS:BSBOTSURV":["Global University Faculty and Staff. Old Testament Survey. Global University, 2010.","logosres:bsbotsurv"],"LLS:BSBNTSURV":["Global University Faculty and Staff. New Testament Survey. Global University, 2010.","logosres:bsbntsurv"],"LLS:BIB313":["Hernando, James. Corinthian Correspondence. Global University, 2006.","logosres:bib313"],"LLS:BIB322":["Ellington, Scott. Poetic Books. Global University, 2006.","logosres:bib322"],"LLS:THE311":["Taylor, Cheryl; Michaels, Russ. Prayer and Worship. Global University, 2006.","logosres:the311"],"LLS:BSBRELSHETH":["Rachels, T. Ray. Relationships and Ethics in Ministry. Global University, 2010.","logosres:bsbrelsheth"],"LLS:BSBINTMININT":["Clarensau, Michael. Intermediate Ministerial Internship. Global University, 2006.","logosres:bsbintminint"],"LLS:MIN391":["Clarensau, Michael. Advanced Ministerial Internship. Global University, 2007.","logosres:min391"]},"sections":[{"badge":"Fundamental Truth 1","title":"The Scriptures Inspired","refLabel":"2 Tim 3:15–17; 1 Thess 2:13; 2 Pet 1:21","summary":"Verbal plenary inspiration and infallible, authoritative rule of faith and conduct.","workflow":"Open Factbook -> \"The Scriptures Inspired\"; cross-check AG Position Papers (LLS:AGPOSITIONPAPERS), Systematic Theology (Horton), and Berean School of the Bible.","ids":["LLS:AGR16DCTRNSUPTD","LLS:BBLDOCTPENT","LLS:BSBINTPENT","LLS:AGPOSITIONPAPERS","LLS:BSBINTHERM"]},{"badge":"Fundamental Truth 2","title":"The One True God","refLabel":"Deut 6:4; Isa 43:10–11; Matt 28:19; Luke 3:22","summary":"Eternally self-existent \"I AM\" revealed as Father, Son, and Holy Spirit.","workflow":"Open Factbook -> \"The One True God\"; cross-check AG Position Papers (LLS:AGPOSITIONPAPERS), Systematic Theology (Horton), and Berean School of the Bible.","ids":["LLS:SYSTHEOHORTON","LLS:BBLDOCTPENT","LLS:BSBINTROTHEO","LLS:WHATISTHETRINITY","LLS:AGR16DCTRNSUPTD"]},{"badge":"Fundamental Truth 3","title":"The Deity of the Lord Jesus Christ","refLabel":"Matt 1:23; Luke 1:31–35; Heb 7:26; 1 Cor 15:3–4; Phil 2:9–11","summary":"Eternal Son of God, virgin birth, sinless life, miracles, substitutionary death, bodily resurrection, and exaltation.","workflow":"Open Factbook -> \"The Deity of the Lord Jesus Christ\"; cross-check AG Position Papers (LLS:AGPOSITIONPAPERS), Systematic Theology (Horton), and Berean School of the Bible.","ids":["LLS:BSBCHRISTSYNGOSP","LLS:BBLDOCTPENT","LLS:SYSTHEOHORTON","LLS:AGR16DCTRNSUPTD"]},{"badge":"Fundamental Truth 4","title":"The Fall of Man","refLabel":"Gen 1:26–31; 3:1–7; Rom 5:12–21","summary":"Created good and upright, humanity by voluntary transgression fell, incurring physical and spiritual death.","workflow":"Open Factbook -> \"The Fall of Man\"; cross-check AG Position Papers (LLS:AGPOSITIONPAPERS), Systematic Theology (Horton), and Berean School of the Bible.","ids":["LLS:SYSTHEOHORTON","LLS:BSBROMNS","LLS:BIB318","LLS:BBLDCTRNSRVSDTN"]},{"badge":"Fundamental Truth 5","title":"The Salvation of Man","refLabel":"Luke 24:47; John 3:3; Rom 10:13–15; Eph 2:8; Titus 2:11; 3:5–7","summary":"Only hope of redemption through the shed blood of Jesus Christ, received by repentance and faith.","workflow":"Open Factbook -> \"The Salvation of Man\"; cross-check AG Position Papers (LLS:AGPOSITIONPAPERS), Systematic Theology (Horton), and Berean School of the Bible.","ids":["LLS:BBLDOCTPENT","LLS:AGOURMESSAGE","LLS:BSBROMNS","LLS:BSBEVANG"]},{"badge":"Fundamental Truth 6","title":"The Ordinances of the Church","refLabel":"Matt 28:19; Mark 16:16; Acts 10:47–48; Rom 6:4; 1 Cor 11:26; 2 Pet 1:4","summary":"Two ordinances: Baptism in water by immersion and Holy Communion (the Lord’s Supper).","workflow":"Open Factbook -> \"The Ordinances of the Church\"; cross-check AG Position Papers (LLS:AGPOSITIONPAPERS), Systematic Theology (Horton), and Berean School of the Bible.","ids":["LLS:AGR16DCTRNSUPTD","LLS:BBLDOCTPENT","LLS:LOGION67CO","LLS:WHTSLRDSSPPR"]},{"badge":"Fundamental Truth 7","title":"The Baptism in the Holy Spirit","refLabel":"Luke 24:49; Acts 1:4, 8; 1 Cor 12:1–31; Acts 8:12–17; 10:44–46; 11:14–16; 15:7–9","summary":"Promise of the Father enduing believers with power for life, witness, and spiritual gifts, distinct from new birth.","workflow":"Open Factbook -> \"The Baptism in the Holy Spirit\"; cross-check AG Position Papers (LLS:AGPOSITIONPAPERS), Systematic Theology (Horton), and Berean School of the Bible.","ids":["LLS:AGRDSTNDCTRNUPTD","LLS:GPHHSPENT","LLS:BBLSAYSHSREV","LLS:LIVINGSPIRIT","LLS:BSBACTS"]},{"badge":"Fundamental Truth 8","title":"The Initial Physical Evidence of the Baptism in the Holy Spirit","refLabel":"Acts 2:4; 1 Cor 12:4–10, 28","summary":"Witnessed by the initial physical sign of speaking with other tongues as the Spirit gives utterance.","workflow":"Open Factbook -> \"The Initial Physical Evidence of the Baptism in the Holy Spirit\"; cross-check AG Position Papers (LLS:AGPOSITIONPAPERS), Systematic Theology (Horton), and Berean School of the Bible.","ids":["LLS:AGRDSTNDCTRNUPTD","LLS:AGPOSITIONPAPERS","LLS:LOGION65AC","LLS:GPHHSPENT","LLS:PENTECOSTMYSOUL"]},{"badge":"Fundamental Truth 9","title":"Sanctification","refLabel":"Rom 12:1–2; 1 Thess 5:23; Heb 13:12; 1 Pet 1:15–16; Gal 2:20","summary":"Positional and progressive separation from evil and dedication unto God realized by identification with Christ.","workflow":"Open Factbook -> \"Sanctification\"; cross-check AG Position Papers (LLS:AGPOSITIONPAPERS), Systematic Theology (Horton), and Berean School of the Bible.","ids":["LLS:BBLDOCTPENT","LLS:BSBPRSNEPST","LLS:HLNSSPNTCSTLTRD","LLS:LIVINGSPIRIT"]},{"badge":"Fundamental Truth 10","title":"The Church and Its Mission","refLabel":"Eph 1:22–23; 2:22; Heb 12:23; Matt 28:19–20; Mark 16:15–20; 1 Cor 12:13","summary":"Body of Christ called to evangelize the world, worship God, disciple believers, and demonstrate compassion.","workflow":"Open Factbook -> \"The Church and Its Mission\"; cross-check AG Position Papers (LLS:AGPOSITIONPAPERS), Systematic Theology (Horton), and Berean School of the Bible.","ids":["LLS:BSBAGHMG","LLS:BSBINTROAGMS","LLS:BSBEVANG","LLS:BSBPRSNEPST","LLS:AGOURMESSAGE"]},{"badge":"Fundamental Truth 11","title":"The Ministry","refLabel":"Mark 16:15–20; John 4:23–24; Eph 4:11, 16","summary":"Divinely called and scripturally ordained ministry for evangelization, worship, edification, and compassion.","workflow":"Open Factbook -> \"The Ministry\"; cross-check AG Position Papers (LLS:AGPOSITIONPAPERS), Systematic Theology (Horton), and Berean School of the Bible.","ids":["LLS:PNTCSTLPSTR","LLS:MIN381","LLS:MINETHICS","LLS:BSBEFFLEAD","LLS:BSBBEGMININT"]},{"badge":"Fundamental Truth 12","title":"Divine Healing","refLabel":"Isa 53:4–5; Matt 8:16–17; Jas 5:14–16","summary":"Integral part of the gospel; deliverance from sickness provided in the atonement and available to believers.","workflow":"Open Factbook -> \"Divine Healing\"; cross-check AG Position Papers (LLS:AGPOSITIONPAPERS), Systematic Theology (Horton), and Berean School of the Bible.","ids":["LLS:AGPOSITIONPAPERS","LLS:DVNHLNGHLNSSPNT","LLS:AGR16DCTRNSUPTD","LLS:BBLDOCTPENT"]},{"badge":"Fundamental Truth 13","title":"The Blessed Hope","refLabel":"1 Thess 4:16–17; Rom 8:23; Titus 2:13; 1 Cor 15:51–52","summary":"Resurrection of those fallen asleep in Christ and catching away of living believers unto the Lord.","workflow":"Open Factbook -> \"The Blessed Hope\"; cross-check AG Position Papers (LLS:AGPOSITIONPAPERS), Systematic Theology (Horton), and Berean School of the Bible.","ids":["LLS:OURDESTINY","LLS:BSBESCHTGY","LLS:AGPOSITIONPAPERS","LLS:CH61"]},{"badge":"Fundamental Truth 14","title":"The Millennial Reign of Christ","refLabel":"Zech 14:5; Matt 24:27, 30; Rev 1:7; 19:11–14; 20:1–6","summary":"Second coming includes rapture followed by Christ’s visible return with saints to reign 1,000 years.","workflow":"Open Factbook -> \"The Millennial Reign of Christ\"; cross-check AG Position Papers (LLS:AGPOSITIONPAPERS), Systematic Theology (Horton), and Berean School of the Bible.","ids":["LLS:GPHULTVICT","LLS:OURDESTINY","LLS:AGPOSITIONPAPERS","LLS:BASISPREMILFTH"]},{"badge":"Fundamental Truth 15","title":"The Final Judgment","refLabel":"Matt 25:46; Mark 9:43–48; Rev 19:20; 20:11–15; 21:8","summary":"Wicked dead raised and judged according to works; whoever is not found written in the Book of Life consigned to everlasting punishment.","workflow":"Open Factbook -> \"The Final Judgment\"; cross-check AG Position Papers (LLS:AGPOSITIONPAPERS), Systematic Theology (Horton), and Berean School of the Bible.","ids":["LLS:GPHULTVICT","LLS:BSBESCHTGY","LLS:AWP-ETRNLPUN","LLS:AGPOSITIONPAPERS"]},{"badge":"Fundamental Truth 16","title":"The New Heavens and the New Earth","refLabel":"2 Pet 3:13; Rev 21; 22","summary":"Looking for new heavens and a new earth wherein dwells righteousness forever.","workflow":"Open Factbook -> \"The New Heavens and the New Earth\"; cross-check AG Position Papers (LLS:AGPOSITIONPAPERS), Systematic Theology (Horton), and Berean School of the Bible.","ids":["LLS:GPHULTVICT","LLS:OURDESTINY","LLS:TTMAR04","LLS:SYSTHEOHORTON"]}],"extraGroups":[{"badge":"AG Core Corpus","title":"Assemblies of God History, Polity & Governance","refLabel":"","summary":"Historical emergence from Azusa Street & Hot Springs (1914), General Council structure, district credentials, and constitutional polity.","workflow":"","ids":["LLS:BSBAGHMG","LLS:SSMBLSGDPPLRHST","LLS:PENTECOSTMYSOUL","LLS:HLNSSPNTCSTLTRD","LLS:MIN327"]},{"badge":"AG Core Corpus","title":"AG World & U.S. Missions, Evangelism & Fivefold Ministry","refLabel":"","summary":"AGWM global church planting, US Missions, Compassion/Convoy frameworks, homiletics, pastoral leadership, and conflict management.","workflow":"","ids":["LLS:BSBINTROAGMS","LLS:BSBEVANG","LLS:PNTCSTLPSTR","LLS:BSBCONFLCT","LLS:MIN325","LLS:BSBINTROHOM","LLS:BSBEFFLEAD"]},{"badge":"AG Core Corpus","title":"Global University Berean School of the Bible Complete Corpus (27 Titles)","refLabel":"","summary":"Official AG ministerial credentialing curriculum across Bible, Doctrine, Practical Ministry, and Missions—verified in your Logos Library.","workflow":"","ids":["LLS:BSBACTS","LLS:BSBOTSURV","LLS:BSBINTHERM","LLS:BSBNTSURV","LLS:BSBINTPENT","LLS:BSBINTROTHEO","LLS:BSBAGHMG","LLS:BSBINTROAGMS","LLS:BSBESCHTGY","LLS:BSBROMNS","LLS:BSBPRSNEPST","LLS:BSBCHRISTSYNGOSP","LLS:BIB313","LLS:BIB318","LLS:BIB322","LLS:THE311","LLS:BSBEVANG","LLS:BSBEFFLEAD","LLS:BSBRELSHETH","LLS:BSBCONFLCT","LLS:BSBINTROHOM","LLS:MIN325","LLS:MIN327","LLS:MIN381","LLS:BSBBEGMININT","LLS:BSBINTMININT","LLS:MIN391"]}]};
+    const qEl = document.getElementById('q');
+    const stage = document.getElementById('stage');
+    const cnt = document.getElementById('cnt');
+
+    function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+    function resolveRes(rid) {
+      const pair = DATA.res[rid] || [rid, 'logosres:' + rid.replace(/^LLS:/i, '').toLowerCase()];
+      return {
+        ResourceId: rid,
+        turabianPlain: pair[0],
+        desktop: pair[1],
+        web: 'https://app.logos.com/books/' + encodeURIComponent(rid)
+      };
+    }
+
+    function renderCard(item) {
+      const resources = (item.ids || []).map(resolveRes);
+      return '<article class="ref-card">' +
+        '<div class="ref-card-head"><div>' +
+          '<span class="ref-chip">' + esc(item.badge) + '</span>' +
+          '<h2>' + esc(item.title) + '</h2>' +
+          (item.refLabel ? '<div class="ref-verses">' + esc(item.refLabel) + '</div>' : '') +
+        '</div></div>' +
+        '<p style="margin:4px 0 8px;color:var(--muted);font-size:14px;">' + esc(item.summary) + '</p>' +
+        (item.workflow ? '<div class="ref-workflow"><strong>Logos v55 Workflow:</strong> ' + esc(item.workflow) + '</div>' : '') +
+        '<div class="ref-res-grid">' +
+          resources.map(r =>
+            '<div class="ref-res-item">' +
+              '<div><div class="ref-res-id">' + esc(r.ResourceId) + '</div><div class="ref-res-cite">' + esc(r.turabianPlain) + '</div></div>' +
+              '<div class="ref-res-links">' +
+                '<a class="ref-mini-btn ref-mini-btn-web" href="' + esc(r.web) + '" target="_blank" rel="noopener">Logos Web ↗</a>' +
+                '<a class="ref-mini-btn" href="' + esc(r.desktop) + '">Desktop App</a>' +
+                '<button type="button" class="ref-mini-btn copy-btn" data-cite="' + esc(r.turabianPlain) + '">Copy Citation</button>' +
+              '</div>' +
+            '</div>'
+          ).join('') +
+        '</div>' +
+      '</article>';
+    }
+
+    function render() {
+      const term = qEl.value.trim().toLowerCase();
+      const all = [...DATA.sections, ...DATA.extraGroups];
+      const filtered = all.filter(it => {
+        if (!term) return true;
+        const blob = (it.badge + ' ' + it.title + ' ' + (it.refLabel||'') + ' ' + it.summary + ' ' + (it.ids||[]).map(id => id + ' ' + ((DATA.res[id]||[''])[0])).join(' ')).toLowerCase();
+        return blob.includes(term);
+      });
+      cnt.textContent = filtered.length + ' of ' + all.length + ' sections';
+      stage.innerHTML = filtered.map(renderCard).join('');
+      stage.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          navigator.clipboard.writeText(btn.dataset.cite);
+          const old = btn.textContent;
+          btn.textContent = 'Copied ✓';
+          setTimeout(() => { btn.textContent = old; }, 1400);
+        });
+      });
+    }
+
+    qEl.addEventListener('input', render);
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const r = document.documentElement;
+      r.setAttribute('data-theme', r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+    render();
+  </script>
+</body>
+</html>
