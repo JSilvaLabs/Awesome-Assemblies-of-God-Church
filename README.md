@@ -20,7 +20,7 @@
 >
 > A comprehensive, community-curated directory of notable Assemblies of God churches, the **16 Fundamental Truths**, official theological position papers, accredited universities and seminaries, world and domestic missions, scholarly journals, podcasts, leadership frameworks, and archival study libraries.
 >
-> 🌐 **Prefer instant search & category filtering?** Launch the interactive [**Awesome Assemblies of God Web Explorer**](https://jsilvalabs.github.io/Awesome-Assemblies-of-God-Church/).
+> 🌐 **Prefer instant search & category filtering?** Launch the interactive [**Awesome Assemblies of God Web Explorer**](https://jsilvalabs.github.io/Awesome-Assemblies-of-God-Church/) · [**AG Textbook & Logos v55 Reference Guide**](https://jsilvalabs.github.io/Awesome-Assemblies-of-God-Church/references.html) · [**UPLCII Ch. 23 Logos Reference Guide**](https://jsilvalabs.github.io/Awesome-Assemblies-of-God-Church/uplcii-references.html).
 >
 > *Disclaimer: This Awesome List is a community-driven open-source resource and is **not an official publication or endorsement of the General Council of the Assemblies of God**. See [contributing.md](contributing.md) to suggest additions or updates.*
 
@@ -210,6 +210,9 @@ Accredited Bible colleges, Christian liberal arts universities, distance-learnin
   - [My Healthy Church / Radiant Life](https://myhealthychurch.com/store/startcat.cfm?cat=mSUNSMALL) — Official AG publishing & discipleship curriculum
   - [NCN Bible Studies](https://agncn.org/bible-studies-curriculum) — Structured biblical curriculum resources
   - [TrustBible](https://trustbible.org/) — Free citation-backed Bible Q&A platform linking every answer directly to primary Scriptures (KJV & CUV; CC-BY-4.0 dataset)
+- **Verified Logos Bible Software v55 Textbook Companion Guides:**
+  - [My Deep Dive into the Assemblies of God — References & Logos Guide](https://jsilvalabs.github.io/Awesome-Assemblies-of-God-Church/references.html) — Verified Logos holdings mapped to all 16 Fundamental Truths, General Presbytery Position Papers, and the 27-title Global University Berean School of the Bible corpus
+  - [Traditional Pentecostal Doctrines (UPLCII) — Chapter 23 Reference Guide](https://jsilvalabs.github.io/Awesome-Assemblies-of-God-Church/uplcii-references.html) — Verified Logos resources and Turabian 9th bibliography across all 22 UPLCII Declarations of Faith
 
 ---
 
