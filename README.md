@@ -295,7 +295,7 @@ Source: [Chi Alpha Resources](https://chialpha.com/resources/#category=good-read
   - **North Texas District ([Better Marriage 365](https://northtexas.ag/better-marriage-365/) & [Sabbatical & Sabbath](https://northtexas.ag/sabbatical-sabbath/)):** *Never Settle For Good Enough* (Kendall & Starla Bridges), *Clergy Renewal* (Bullock & Bruesehoff), *Ordering Your Private World* (Gordon MacDonald), *Leading on Empty* (Wayne Cordeiro), *Refresh, Renew, Revive* (H. B. London Jr.), *The Rest of God* (Mark Buchanan), *The DNA of Relationships* (Gary Smalley), *Inside Out* (Larry Crabb), *24/6* (Matthew Sleeth), *Sacred Slow* (Alicia Chole), *The Divine Conspiracy* (Dallas Willard)
   - **Ohio Ministry Network ([Sabbatical Handbook PDF](https://irp.cdn-website.com/6c57dff6/files/uploaded/Sabbatical-Handbook-Ohio.pdf)):** Includes *Sabbath* (Wayne Muller), *Invitation to Solitude and Silence* (Ruth Haley Barton), *Deepening Your Ministry Through Prayer and Personal Growth* (Eugene Peterson), *Daily Life in the Time of Jesus* (Henri Daniel-Rops), *Traveling Light* (Max Lucado), *One Size Doesn't Fit All* (Gary L. McIntosh)
 - **Ministerial Portfolio:**
-  - [Ministerial Portfolio Template (Google Doc)](https://docs.google.com/document/d/1-2EYcx2ZdXmQnqvznVjLLIfT5d4Vb4O8hq7nVEsuOvw/edit?usp=sharing)
+  - [Ministerial Portfolio Template & Start-Here How-To Guide (2-Tab Google Doc)](https://docs.google.com/document/d/16OrFwnSRPIobk5nPU3-AMxH3Uj-P3TKEMbcue1NNOE4/edit?usp=sharing) — Executive resume-style CV & portfolio template aligned with AG Bylaws Article VII (7 Qualifications), plus a 4-week step-by-step assembly playbook
 
 </details>
 
