@@ -1,10 +1,79 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="dark" data-bda-app="awesome-ag-directory">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="bda-release" content="2026.12.08" />
+  <link rel="manifest" href="./manifest.json" />
   <title>Awesome Assemblies of God — Interactive Directory & Resource Explorer</title>
   <meta name="description" content="Searchable open-source directory of Assemblies of God churches, accredited universities, 16 Fundamental Truths, official position papers, missions, and ministry frameworks." />
+  <script>
+    (function () {
+      window.bdaReportProgress = function (appSlug, mastered, total, quizBestPct) {
+        var slug = String(appSlug || 'awesome-ag-directory').toLowerCase();
+        var m = Math.max(0, Math.round(Number(mastered) || 0));
+        var t = Math.max(1, Math.round(Number(total) || 16));
+        var q = Math.max(0, Math.min(100, Math.round(Number(quizBestPct) || 0)));
+        try {
+          var prev = JSON.parse(localStorage.getItem('bda_passport_' + slug) || 'null');
+          if (prev && typeof prev === 'object') {
+            m = Math.max(m, Math.round(Number(prev.mastered) || 0));
+            t = Math.max(t, Math.round(Number(prev.total) || 0));
+            q = Math.max(q, Math.min(100, Math.round(Number(prev.quizBestPct) || 0)));
+          }
+        } catch (e) {}
+        if (m > t) m = t;
+        var completed = (t > 0 && m >= Math.min(t, 5)) || (q >= 70);
+        var payload = {
+          type: 'BDA_APP_PROGRESS',
+          app: slug,
+          mastered: m,
+          total: t,
+          quizBestPct: q,
+          completed: completed,
+          updatedAt: new Date().toISOString()
+        };
+        try { localStorage.setItem('bda_passport_' + slug, JSON.stringify(payload)); } catch (e) {}
+        try { if (window.parent && window.parent !== window) window.parent.postMessage(payload, '*'); } catch (e) {}
+        return payload;
+      };
+      var root = document.documentElement;
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var isInApp = params.get('in_app') === '1' ||
+          /(BuddyBoss|LearnDash)[- ]?App/i.test(navigator.userAgent || '') ||
+          sessionStorage.getItem('bda_in_app') === '1';
+        var isEmbed = isInApp || params.get('embed') === '1';
+        if (!isEmbed) {
+          try { if (window.self !== window.top) isEmbed = true; } catch (e) { isEmbed = true; }
+        }
+        if (isInApp) {
+          try { sessionStorage.setItem('bda_in_app', '1'); } catch (e) {}
+          root.setAttribute('data-bda-in-app', '1');
+        }
+        if (isEmbed) root.setAttribute('data-bda-embed', '1');
+        if (params.get('fs') === '1') root.setAttribute('data-bda-fullscreen', '1');
+        var qTheme = (params.get('theme') || '').toLowerCase();
+        var theme = (qTheme === 'dark' || qTheme === 'light') ? qTheme : null;
+        if (theme) {
+          try { sessionStorage.setItem('bda_theme_v31', theme); } catch (e) {}
+          try { localStorage.setItem('bda_theme_v31', theme); } catch (e) {}
+        } else {
+          try { theme = sessionStorage.getItem('bda_theme_v31') || localStorage.getItem('bda_theme_v31'); } catch (e) {}
+        }
+        root.setAttribute('data-theme', (theme === 'light' || theme === 'dark') ? theme : 'dark');
+        var validLangs = { en: 1, es: 1, pt: 1, fr: 1, id: 1, tl: 1, he: 1, ar: 1, fa: 1 };
+        var rtlLangs = { he: 1, ar: 1, fa: 1 };
+        var qLang = (params.get('lang') || '').toLowerCase().slice(0, 2);
+        var lang = validLangs[qLang] ? qLang : '';
+        if (lang) { try { localStorage.setItem('bda_lang', lang); } catch (e) {} }
+        else { try { var sl = (localStorage.getItem('bda_lang') || '').toLowerCase().slice(0, 2); if (validLangs[sl]) lang = sl; } catch (e) {} }
+        if (!lang) lang = 'en';
+        root.lang = lang;
+        root.dir = rtlLangs[lang] ? 'rtl' : 'ltr';
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
       --bg: #0b1120;
@@ -123,6 +192,13 @@
     }
     details.truth summary { cursor: pointer; font-weight: 700; font-size: .92rem; }
     details.truth p { margin: 8px 0 0; font-size: .84rem; color: var(--muted); }
+    html[data-bda-embed="1"] #bda-global-nav,
+    html[data-bda-embed="1"] .bda-hide-in-embed,
+    html[data-bda-in-app="1"] .bda-hide-in-embed,
+    html[data-bda-in-app="1"] .bda-hide-in-app,
+    html[data-bda-in-app="1"] a[href*="logos.com"],
+    html[data-bda-in-app="1"] a[href^="logosres:"] { display: none !important; }
+    a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     footer {
       margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
       font-size: .84rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
@@ -131,7 +207,7 @@
 </head>
 <body>
   <div class="wrap">
-    <header class="topbar">
+    <header class="topbar bda-hide-in-embed">
       <div class="brand">
         <span class="brand-dot"></span>
         <span>Awesome Assemblies of God</span>
@@ -333,15 +409,37 @@
 
     searchEl.addEventListener("input", e => { state.q = e.target.value; renderCards(); });
 
+    function syncHeroImg() {
+      var th = document.documentElement.getAttribute("data-theme") || "dark";
+      heroImg.src = th === "light" ? "./assets/hero-light.svg" : "./assets/hero-dark.svg";
+    }
+    syncHeroImg();
+    if (window.MutationObserver) {
+      new MutationObserver(syncHeroImg).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    }
+
     document.getElementById("themeToggle").addEventListener("click", () => {
       const root = document.documentElement;
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
-      heroImg.src = next === "dark" ? "./assets/hero-dark.svg" : "./assets/hero-light.svg";
+      try { localStorage.setItem("bda_theme_v31", next); sessionStorage.setItem("bda_theme_v31", next); } catch (e) {}
+      syncHeroImg();
     });
+
+    const openedTruths = new Set();
+    document.getElementById("truthsContainer").addEventListener("toggle", (e) => {
+      if (e.target && e.target.tagName === "DETAILS" && e.target.open) {
+        openedTruths.add(e.target.querySelector("summary")?.textContent || String(openedTruths.size));
+        window.bdaReportProgress("awesome-ag-directory", openedTruths.size, TRUTHS.length, 0);
+      }
+    }, true);
 
     renderTabs();
     renderCards();
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
+    }
   </script>
+  <script src="./bda-studio-10x.js?v=20261208" defer></script>
 </body>
 </html>

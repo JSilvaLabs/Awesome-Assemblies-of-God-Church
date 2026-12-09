@@ -1,9 +1,59 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="dark" data-bda-app="awesome-ag-directory">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="bda-release" content="2026.12.08" />
+  <link rel="manifest" href="./manifest.json" />
   <title>Assemblies of God Textbook — Academic Bibliography</title>
+  <script>
+    (function () {
+      window.bdaReportProgress = function (appSlug, mastered, total, quizBestPct) {
+        var slug = String(appSlug || 'awesome-ag-directory').toLowerCase();
+        var m = Math.max(0, Math.round(Number(mastered) || 0));
+        var t = Math.max(1, Math.round(Number(total) || 16));
+        var q = Math.max(0, Math.min(100, Math.round(Number(quizBestPct) || 0)));
+        try {
+          var prev = JSON.parse(localStorage.getItem('bda_passport_' + slug) || 'null');
+          if (prev && typeof prev === 'object') {
+            m = Math.max(m, Math.round(Number(prev.mastered) || 0));
+            t = Math.max(t, Math.round(Number(prev.total) || 0));
+            q = Math.max(q, Math.min(100, Math.round(Number(prev.quizBestPct) || 0)));
+          }
+        } catch (e) {}
+        if (m > t) m = t;
+        var completed = (t > 0 && m >= Math.min(t, 5)) || (q >= 70);
+        var payload = { type: 'BDA_APP_PROGRESS', app: slug, mastered: m, total: t, quizBestPct: q, completed: completed, updatedAt: new Date().toISOString() };
+        try { localStorage.setItem('bda_passport_' + slug, JSON.stringify(payload)); } catch (e) {}
+        try { if (window.parent && window.parent !== window) window.parent.postMessage(payload, '*'); } catch (e) {}
+        return payload;
+      };
+      var root = document.documentElement;
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var isInApp = params.get('in_app') === '1' || /(BuddyBoss|LearnDash)[- ]?App/i.test(navigator.userAgent || '') || sessionStorage.getItem('bda_in_app') === '1';
+        var isEmbed = isInApp || params.get('embed') === '1';
+        if (!isEmbed) { try { if (window.self !== window.top) isEmbed = true; } catch (e) { isEmbed = true; } }
+        if (isInApp) { try { sessionStorage.setItem('bda_in_app', '1'); } catch (e) {} root.setAttribute('data-bda-in-app', '1'); }
+        if (isEmbed) root.setAttribute('data-bda-embed', '1');
+        if (params.get('fs') === '1') root.setAttribute('data-bda-fullscreen', '1');
+        var qTheme = (params.get('theme') || '').toLowerCase();
+        var theme = (qTheme === 'dark' || qTheme === 'light') ? qTheme : null;
+        if (theme) { try { sessionStorage.setItem('bda_theme_v31', theme); localStorage.setItem('bda_theme_v31', theme); } catch (e) {} }
+        else { try { theme = sessionStorage.getItem('bda_theme_v31') || localStorage.getItem('bda_theme_v31'); } catch (e) {} }
+        root.setAttribute('data-theme', (theme === 'light' || theme === 'dark') ? theme : 'dark');
+        var validLangs = { en: 1, es: 1, pt: 1, fr: 1, id: 1, tl: 1, he: 1, ar: 1, fa: 1 };
+        var rtlLangs = { he: 1, ar: 1, fa: 1 };
+        var qLang = (params.get('lang') || '').toLowerCase().slice(0, 2);
+        var lang = validLangs[qLang] ? qLang : '';
+        if (lang) { try { localStorage.setItem('bda_lang', lang); } catch (e) {} }
+        else { try { var sl = (localStorage.getItem('bda_lang') || '').toLowerCase().slice(0, 2); if (validLangs[sl]) lang = sl; } catch (e) {} }
+        if (!lang) lang = 'en';
+        root.lang = lang;
+        root.dir = rtlLangs[lang] ? 'rtl' : 'ltr';
+      } catch (e) {}
+    })();
+  </script>
   
   <style>
     :root, html[data-theme="light"] {
@@ -49,12 +99,17 @@
     .ref-res-links { display: flex; gap: 7px; justify-content: flex-end; align-items: center; }
     .ref-mini-btn { font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
     .ref-mini-btn:hover { border-color: var(--gold); color: var(--gold); }
+    html[data-bda-embed="1"] .bda-hide-in-embed,
+    html[data-bda-in-app="1"] .bda-hide-in-embed,
+    html[data-bda-in-app="1"] .bda-hide-in-app,
+    html[data-bda-in-app="1"] a[href*="logos.com"],
+    html[data-bda-in-app="1"] a[href^="logosres:"] { display: none !important; }
     
   </style>
 </head>
 <body>
   <div class="ref-wrap">
-    <nav class="ref-nav">
+    <nav class="ref-nav bda-hide-in-embed">
       <strong style="font-family:Georgia,serif;font-size:1.08rem;">Assemblies of God Textbook — Academic Bibliography</strong>
       <div class="ref-nav-actions">
         <a class="ref-btn ref-btn-primary" href="./index.html">← Awesome AG Explorer</a><a class="ref-btn " href="https://github.com/JSilvaLabs/Awesome-Assemblies-of-God-Church" target="_blank" rel="noopener">GitHub Repo ↗</a>
@@ -161,5 +216,6 @@
     });
     render();
   </script>
+  <script src="./bda-studio-10x.js?v=20261208" defer></script>
 </body>
 </html>
